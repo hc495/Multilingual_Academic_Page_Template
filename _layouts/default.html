@@ -31,9 +31,7 @@
     {%- endif -%}
     
     {%- if site.banner.enable -%}
-      {%- if page.disable_banner -%}
-        <div class="banner" style="padding: 0 !important;"></div>
-      {%- else -%}
+      {%- unless page.disable_banner -%}
         <div class="banner">
           <div class="img_margin">
            {%- for item in site.banner.images.common -%}
@@ -66,7 +64,7 @@
             </div>
           </div>
         </div>
-      {%- endif -%}
+      {%- endunless -%}
     {%- endif -%}
 
     <div class="container-lg px-3 my-5 markdown-body">

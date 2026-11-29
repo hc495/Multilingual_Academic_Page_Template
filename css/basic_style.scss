@@ -14,6 +14,10 @@
   );
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 // overall margin
 .container-lg {
   width: calc(100% - 2 * var(--writing-gutter));
@@ -24,15 +28,18 @@
 // writing area styles
 .container-lg.px-3.my-5.markdown-body {
     background-color: {{ site.writing_area.background_color }};
-    {% if site.navbar.wide_type and site.banner.enable == False %}
-        margin-top: calc({{ site.navbar.height}} + 10px) !important;
-    {% else %}
-        margin-top: 0% !important;
-    {% endif %}
+    margin-top: 0% !important;
     margin-bottom: 0 !important;
     padding: {{ site.writing_area.padding }} !important;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
+
+{% if site.navbar.wide_type %}
+// Pages without a banner still need clearance below the fixed navigation.
+.top-lang-bar + .container-lg.px-3.my-5.markdown-body {
+    margin-top: calc({{ site.navbar.height }} + 12px) !important;
+}
+{% endif %}
 
 // Link styles
 a, summary, .collapse-clicker {

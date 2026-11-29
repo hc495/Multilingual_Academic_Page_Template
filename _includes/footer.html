@@ -19,14 +19,13 @@
   }
 
   function applyLang(lang, available) {
-    console.log("Applying language:", lang);
-    console.log("Available languages:", available);
+    if (!available.length) return;
     if (!available.includes(lang)) {
       lang = available[0];
-      console.log("Language not available, defaulting to:", lang);
     }
-    document.querySelectorAll(".lang").forEach(el => el.classList.remove("active"));
-    document.querySelectorAll(".lang-" + lang).forEach(el => el.classList.add("active"));
+    document.querySelectorAll(".lang").forEach(el => {
+      el.classList.toggle("active", el.classList.contains("lang-" + lang));
+    });
     localStorage.setItem(KEY, lang);
 
     document.querySelectorAll(".lang-link").forEach(a => {
@@ -54,7 +53,17 @@
     document.querySelectorAll(".lang-link").forEach(a => {
       a.addEventListener("click", e => {
         e.preventDefault();
+        // Replacing translated content can make the browser move its scroll anchor.
+        const x = window.scrollX;
+        const y = window.scrollY;
+        const root = document.documentElement;
+        const previousAnchor = root.style.overflowAnchor;
+        root.style.overflowAnchor = "none";
         applyLang(a.dataset.lang, available);
+        window.scrollTo({ left: x, top: y, behavior: "instant" });
+        requestAnimationFrame(() => {
+          root.style.overflowAnchor = previousAnchor;
+        });
       });
     });
   });

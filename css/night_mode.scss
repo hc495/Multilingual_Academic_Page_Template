@@ -83,10 +83,12 @@ html[data-theme="dark"] {
   .markdown-body h1, .markdown-body h2, .markdown-body hr {
     border-color: var(--night-border);
   }
+  {% if site.wide_list_card and site.wide_list_card.enabled != false %}
   .wide_list {
     --wide-list-card-background: var(--night-card);
     --wide-list-card-border-color: var(--night-border);
   }
+  {% endif %}
   .details-panel {
     background-color: var(--night-panel);
     border-color: var(--night-border);

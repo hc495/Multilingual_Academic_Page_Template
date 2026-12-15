@@ -2,12 +2,14 @@
 ---
 
 @media (max-width: 800px) {
+    {% if site.wide_list_card and site.wide_list_card.enabled != false %}
     .wide_list > ol > li,
     .wide_list > ul > li,
     ol.wide_list > li,
     ul.wide_list > li {
         padding: var(--wide-list-card-mobile-padding);
     }
+    {% endif %}
 
     .markdown-body h1 {
         font-size: 1.5em;

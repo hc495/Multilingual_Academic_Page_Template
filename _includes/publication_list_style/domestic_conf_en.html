@@ -51,9 +51,9 @@
         {%- assign urls = item.urls -%}
         
         {%- if item.basic_url -%}
-            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-year="{{ year }}" data-venue="{{ venue | escape }}" data-filter-venue="{{ venue_filter_key | escape }}" data-venue-label="{{ venue_filter_label | escape }}" data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">{%- if venue_short -%}<span class="venue"> <strong>{{ venue_short }} {{year}}</strong> </span> &nbsp;{%- endif -%}{%- if item.review -%}▲{%- endif -%}{%- if item.second -%}†{%- endif -%}<a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
+            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-year="{{ year }}" data-venue="{{ venue | escape }}" data-filter-venue="{{ venue_filter_key | escape }}" data-venue-label="{{ venue_filter_label | escape }}" data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">{%- if item.review -%}▲{%- endif -%}{%- if item.second -%}†{%- endif -%}<a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
         {%- else -%}
-            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-year="{{ year }}" data-venue="{{ venue | escape }}" data-filter-venue="{{ venue_filter_key | escape }}" data-venue-label="{{ venue_filter_label | escape }}" data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">{%- if venue_short -%}<span class="venue"> <strong>{{ venue_short }} {{year}}</strong> </span> &nbsp;{%- endif -%}{%- if item.review -%}▲{%- endif -%}{%- if item.second -%}†{%- endif -%}<strong>{{ title }}</strong><br>
+            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-year="{{ year }}" data-venue="{{ venue | escape }}" data-filter-venue="{{ venue_filter_key | escape }}" data-venue-label="{{ venue_filter_label | escape }}" data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">{%- if item.review -%}▲{%- endif -%}{%- if item.second -%}†{%- endif -%}<strong>{{ title }}</strong><br>
         {%- endif -%}
         {%- for author in authors -%}
             {%- if know_authors[author.name] -%}
@@ -77,6 +77,9 @@
             {%- endif -%}
         {%- endfor -%}
     <br>
+    {%- if venue_short -%}
+        <span class="venue"><strong>{{ venue_short }} {{ year }}</strong></span>
+    {%- endif %}
     <em>{{ venue_name }}</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;
     {%- if item.other -%}
         {{ item.other }}.

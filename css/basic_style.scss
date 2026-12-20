@@ -8,6 +8,7 @@
 }
 
 :root {
+  --language-font: {{ site.fonts.default }};
   --writing-gutter: max(
     {{ site.writing_area.margin }}vw,
     calc((100vw - {{ site.writing_area.max_width }}px) / 2)
@@ -169,8 +170,9 @@ small {
 }
 
 {%- for pair in site.fonts.normal -%}
-.lang-{{ pair[0] }} {
-    font-family: {{ pair[1] }};
+.lang-{{ pair[0] }}, .lang-link[data-lang="{{ pair[0] }}"], #toc[data-lang="{{ pair[0] }}"] {
+    --language-font: {{ pair[1] }};
+    font-family: var(--language-font);
 }
 {%- endfor -%}
 
@@ -274,7 +276,7 @@ figcaption {
 body, .markdown-body {
     color: {{ site.font_colors.normal }};
     font-size: {{ site.font_scale }};
-    font-family: {{ site.fonts.default }};
+    font-family: var(--language-font);
     line-height: 1.3;
     text-align: justify;
     text-justify: inter-word;

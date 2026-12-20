@@ -166,6 +166,7 @@
 
     const toc = document.getElementById(TOC_ID);
     if (!toc) return;
+    toc.dataset.lang = lang;
 
     const content = document.querySelector(CONTENT_SELECTOR);
     if (!content) return;

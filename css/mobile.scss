@@ -77,6 +77,11 @@
     .top-lang-bar a {
         margin: 0 8px;
     }
+    @media (max-width: 420px) {
+        .top-nav-links a {
+            margin: 0 3px;
+        }
+    }
     .tail-bar {
         width: 100%;
         height: auto !important;

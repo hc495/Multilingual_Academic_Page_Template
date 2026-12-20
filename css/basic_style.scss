@@ -9,6 +9,7 @@
 
 :root {
   --language-font: {{ site.fonts.default }};
+  --body-bold-font: {{ site.fonts.bold.default }};
   --writing-gutter: max(
     {{ site.writing_area.margin }}vw,
     calc((100vw - {{ site.writing_area.max_width }}px) / 2)
@@ -170,11 +171,21 @@ small {
 }
 
 {%- for pair in site.fonts.normal -%}
-.lang-{{ pair[0] }}, .lang-link[data-lang="{{ pair[0] }}"], #toc[data-lang="{{ pair[0] }}"] {
+{%- assign lang = pair[0] -%}
+.lang-{{ lang }}, .lang-link[data-lang="{{ lang }}"], #toc[data-lang="{{ lang }}"] {
     --language-font: {{ pair[1] }};
+    --body-bold-font: {{ site.fonts.bold[lang] | default: site.fonts.bold.default }};
     font-family: var(--language-font);
 }
 {%- endfor -%}
+
+.markdown-body :where(strong, b, .award, .venue, .publication-filter-label) {
+    font-family: var(--body-bold-font);
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6, summary) :is(strong, b) {
+    font-family: inherit;
+}
 
 figcaption {
     font-size: calc({{ site.font_scale }} * 0.8);

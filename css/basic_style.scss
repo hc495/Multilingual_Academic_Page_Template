@@ -299,12 +299,24 @@ body, .markdown-body {
     hyphenate-limit-chars: 6 3;
 }
 
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    font-weight: normal;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) :is(strong, b) {
+    font-weight: inherit;
+}
+
 .markdown-body h1 {
     font-family: {{ site.fonts.title }} !important;
     font-size: calc({{ site.font_scale }} * 1.55) !important;
     margin-top: 0 !important;
     border-bottom: 3px double {{ site.font_colors.title_underline_color }};
-    font-weight: 800;
 }
 
 .markdown-body h2 {
@@ -312,7 +324,6 @@ body, .markdown-body {
     font-size: calc({{ site.font_scale }} * 1.40) !important;
     padding: 20px 0 0 0;
     border-bottom: 1px solid {{ site.font_colors.title_underline_color }};
-    font-weight: 800;
     margin-top: 0 !important;
 }
 
@@ -321,13 +332,12 @@ body, .markdown-body {
     font-size: calc({{ site.font_scale }} * 1.25) !important;
 }
 
-.markdown-body h3
+.markdown-body h3,
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
     border-bottom: 0px;
     max-width: 100%;
-    font-weight: 600;
 }
 
 div.img_margin {

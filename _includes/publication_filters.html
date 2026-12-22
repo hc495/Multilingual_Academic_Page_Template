@@ -15,6 +15,7 @@
   data-show-option-count="{{ site.publication_filter.show_option_count }}"
   data-show-fractional-counts="{{ site.publication_filter.show_fractional_counts }}"
   data-all-label="{{ labels.all | default: 'All' | escape }}"
+  data-first-author-label="{{ labels.first_author | default: 'First-author' | escape }}"
   data-award-label="{{ labels.award | default: 'Awarded Papers' | escape }}"
   data-preprint-label="{{ labels.preprint | default: 'Pre-print' | escape }}"
   data-results-template="{{ labels.results | escape }}"
@@ -40,6 +41,12 @@
   <div class="publication-filter-row">
     <span class="publication-filter-label">{{ labels.venue | default: 'Venue' }}</span>
     <div class="publication-filter-options" data-filter-options="venue" role="group" aria-label="{{ labels.venue | default: 'Venue' | escape }}"></div>
+  </div>
+  {%- endif -%}
+  {%- if site.publication_filter.show_first_author_filter != false -%}
+  <div class="publication-filter-row">
+    <span class="publication-filter-label">{{ labels.authorship | default: 'Authorship' }}</span>
+    <div class="publication-filter-options" data-filter-options="firstAuthor" role="group" aria-label="{{ labels.authorship | default: 'Authorship' | escape }}"></div>
   </div>
   {%- endif -%}
   {%- if site.publication_filter.show_tag_filter != false -%}

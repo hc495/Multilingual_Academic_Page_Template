@@ -1,7 +1,7 @@
-{%- assign papers = site.data[include.file] -%}
+{%- assign papers = site.data.publications[include.file] -%}
 {%- assign current_lang = include.lang -%}
-{%- assign know_authors = site.data.authors -%}
-{%- assign thesis_venue = site.data.venues.thesis -%}
+{%- assign know_authors = site.data.publications.authors -%}
+{%- assign thesis_venue = site.data.publications.venues.thesis -%}
 {%- assign venue_filter_key = thesis_venue.filter_key | default: 'thesis' -%}
 {%- assign venue_filter_label = thesis_venue.filter_alias[current_lang] | default: thesis_venue.short | default: thesis_venue.name -%}
 {%- assign venue_show_in_filter = true -%}

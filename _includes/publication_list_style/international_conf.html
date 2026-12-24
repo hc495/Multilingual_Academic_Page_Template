@@ -1,6 +1,6 @@
-{%- assign papers = site.data[include.file] -%}
-{%- assign venues = site.data.venues -%}
-{%- assign know_authors = site.data.authors -%}
+{%- assign papers = site.data.publications[include.file] -%}
+{%- assign venues = site.data.publications.venues -%}
+{%- assign know_authors = site.data.publications.authors -%}
 
 {%- if papers -%}
     <div class="wide_list">
@@ -40,6 +40,14 @@
             {%- assign venue_high_priority = false -%}
             {%- if item.high_priority == true -%}
                 {%- assign venue_high_priority = true -%}
+            {%- endif -%}
+        {%- endif -%}
+        {%- if venues[venue].supports_findings == true -%}
+            {%- if item.findings == true -%}
+                {%- assign venue_name = venue_name | prepend: 'Findings of ' -%}
+                {%- assign venue_short = venue_short | append: '.Findings' -%}
+            {%- else -%}
+                {%- assign venue_short = venue_short | append: '.Main' -%}
             {%- endif -%}
         {%- endif -%}
         {%- assign is_awarded = false -%}

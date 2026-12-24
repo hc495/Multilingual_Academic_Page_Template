@@ -4,8 +4,11 @@ Use the English metadata on every page so changing the UI language does not chan
 {%- endcomment -%}
 {%- assign bib_paper = include.paper -%}
 {%- assign bib_title = bib_paper.title.en | default: bib_paper.title -%}
-{%- assign bib_venue = site.data.venues[bib_paper.venue] -%}
+{%- assign bib_venue = site.data.publications.venues[bib_paper.venue] -%}
 {%- assign bib_venue_name = bib_paper.booktitle | default: bib_paper.journal | default: bib_venue.journal | default: bib_venue.name | default: bib_paper.venue -%}
+{%- if bib_venue.supports_findings == true and bib_paper.findings == true and bib_paper.booktitle == nil -%}
+  {%- assign bib_venue_name = bib_venue_name | prepend: 'Findings of ' -%}
+{%- endif -%}
 {%- assign bib_type = bib_venue.entry_type | default: 'inproceedings' -%}
 {%- assign bib_arxiv = '' -%}
 {%- assign bib_url = bib_paper.basic_url | default: bib_paper.urls.first.url -%}
@@ -40,7 +43,7 @@ Use the English metadata on every page so changing the UI language does not chan
 {%- capture bib_authors -%}
   {%- for bib_author in bib_paper.authors -%}
     {%- unless forloop.first %} and {% endunless -%}
-    {%- assign bib_author_name = site.data.authors[bib_author.name].name | default: bib_author.name -%}
+    {%- assign bib_author_name = site.data.publications.authors[bib_author.name].name | default: bib_author.name -%}
     {%- if bib_author_name == 'et al.' or bib_author_name == 'et al' -%}others{%- else -%}{{ bib_author_name }}{%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}

@@ -78,8 +78,9 @@ footnotes: |
   Under the CC BY-NC 4.0 License. Your footnotes here.
 
 ## Publication List Settings
+## Each file is a YAML filename in data/publications/ without the .yml extension.
 publication_list:
-  - file: 'example_list_1' ## Should be saved in the `data` path.
+  - file: 'example_list_1'
     title: 
       ## If the language is not presented in the title dictionary, the list will not be presented in such language.
       en: 'International Conference'
@@ -89,7 +90,7 @@ publication_list:
     calculate_statics: True
     use_fold: True
     opened: False
-  - file: 'example_list_1' ## Should be saved in the `data` path.
+  - file: 'example_list_1'
     title: 
       ## If the language is not presented in the title dictionary, the list will not be presented in such language.
       en: 'International Conference'

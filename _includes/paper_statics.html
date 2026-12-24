@@ -1,11 +1,11 @@
 {%- assign sumpages = site.publication_statics.init_pages -%}
 {%- assign suminfl = site.publication_statics.init_if -%}
 {%- assign count = site.publication_statics.init_count -%}
-{%- assign venues = site.data.venues -%}
+{%- assign venues = site.data.publications.venues -%}
 
 {%- for item in site.publication_list -%}
     {%- if item.calculate_statics -%}
-        {%- assign papers = site.data[item.file] -%}
+        {%- assign papers = site.data.publications[item.file] -%}
         {%- for item in papers -%}
             {%- assign count = count | plus: 1 -%}
             {%- assign pages = item.pages -%}

@@ -1,5 +1,5 @@
 {%- assign key_first_author = include.paper.authors.first.name -%}
-{%- assign key_author_name = site.data.authors[key_first_author].name | default: key_first_author -%}
+{%- assign key_author_name = site.data.publications.authors[key_first_author].name | default: key_first_author -%}
 {%- if key_author_name contains ',' -%}
   {%- assign key_surname = key_author_name | split: ',' | first -%}
 {%- else -%}

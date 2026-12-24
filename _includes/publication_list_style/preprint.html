@@ -1,5 +1,5 @@
-{%- assign papers = site.data[include.file] -%}
-{%- assign know_authors = site.data.authors -%}
+{%- assign papers = site.data.publications[include.file] -%}
+{%- assign know_authors = site.data.publications.authors -%}
 
 {%- if papers -%}
     <div class="wide_list">

@@ -4,7 +4,7 @@
 <div class="publication-list" data-publication-list data-lang="{{ current_lang }}">
 {%- for item in site.publication_list -%}
     {%- if item.use_fold -%}
-        {%- assign papers = site.data[item.file] -%}
+        {%- assign papers = site.data.publications[item.file] -%}
         {%- if item.title[current_lang] -%}
             {%- if item.instructions[current_lang] -%}
                 <details class="lang lang-{{ current_lang }} active pub-section" data-publication-section ontoggle="
@@ -52,7 +52,7 @@
         {%- endif -%}
     {%- endif -%}
     {%- if item.title[current_lang] -%}
-        {%- assign section_size = site.data[item.file] | size -%}
+        {%- assign section_size = site.data.publications[item.file] | size -%}
         {%- assign publication_offset = publication_offset | plus: section_size -%}
     {%- endif -%}
 {%- endfor -%}

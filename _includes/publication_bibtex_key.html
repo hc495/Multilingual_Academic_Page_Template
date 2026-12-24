@@ -7,7 +7,7 @@
   {%- capture key_file_marker -%}|{{ key_list.file }}|{%- endcapture -%}
   {%- unless key_files_seen contains key_file_marker -%}
     {%- assign key_files_seen = key_files_seen | append: key_list.file | append: '|' -%}
-    {%- for key_candidate in site.data[key_list.file] -%}
+    {%- for key_candidate in site.data.publications[key_list.file] -%}
       {%- if key_list.file == include.file and forloop.index == include.index -%}
         {%- assign key_entry_found = true -%}
         {%- break -%}

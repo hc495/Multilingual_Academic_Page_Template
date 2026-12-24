@@ -1,5 +1,5 @@
 {%- assign first_author = include.paper.authors | first -%}
-{%- assign first_author_name = site.data.authors[first_author.name].name | default: first_author.name -%}
+{%- assign first_author_name = site.data.publications.authors[first_author.name].name | default: first_author.name -%}
 {%- assign is_first_author = false -%}
 {%- if first_author.name == 'me' or site.name_to_bold contains first_author_name -%}
   {%- assign is_first_author = true -%}

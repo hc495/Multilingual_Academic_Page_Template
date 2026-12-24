@@ -25,11 +25,10 @@ banner:
     - lang: 'zh'
       content: 'Title ZH'
   images: ## The images in the title plate. You can use absolute or relative path. If you want to use different images for different languages, you can set them in the lang_specific part.
-    common: 
-      - path: "some_image.png"
-        height: 130
-      - path: "some_image.png"
-        height: 130
+    common:
+      # Uncomment after adding your image to the site.
+      # - path: "some_image.png"
+      #   height: 130
     lang_specific:
   introduction: # The introduction will be in the center of the title plate. Use HTML format here.
     common_head: Here is the common head sentences. You can also set them in the lang_specific part if you want to show different sentences in different languages.
@@ -291,6 +290,13 @@ more_footers:
 # ------------------------------------------
 
 data_dir: data
+
+# README.md is the template homepage. Exclude only local development files.
+exclude:
+  - vendor
+  - scripts
+  - Gemfile
+  - Gemfile.lock
 
 markdown: kramdown
 kramdown:

@@ -1,6 +1,8 @@
 ---
 ---
 
+{% if site.night_mode.enabled %}
+{% assign night_background = site.night_mode.background_color | default: '#10151d' %}
 .theme-toggle {
   position: fixed;
   top: max(7px, calc(({{ site.navbar.height | default: '50px' }} - 36px) / 2));
@@ -52,10 +54,10 @@ html[data-theme="dark"] {
   {% for color in site.night_mode.colors %}
   --night-{{ color[0] | replace: '_', '-' }}: {{ color[1] }};
   {% endfor %}
-  background: {{ site.night_mode.background_color }};
+  background: {{ night_background }};
 
   body {
-    background-color: {{ site.night_mode.background_color }};
+    background-color: {{ night_background }};
     background-image: {{ site.night_mode.background_image | default: 'none' }};
   }
   // Remove the light theme's stars and flowers for the solid night background.
@@ -143,3 +145,4 @@ html[data-theme="dark"] {
   .loader-box { color: var(--night-text); }
   .loader-spinner { border-color: var(--night-border); border-top-color: var(--night-accent); }
 }
+{% endif %}

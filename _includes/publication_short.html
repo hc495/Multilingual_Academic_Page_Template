@@ -1,0 +1,8 @@
+{%- assign short_venue = site.data.publications.venues[include.paper.venue] -%}
+{%- assign short_label = short_venue.short | default: include.paper.venue_short -%}
+{%- if short_label -%}
+  {{- short_label -}}
+  {%- if short_venue.supports_findings == true -%}
+    {%- if include.paper.findings == true -%}.Findings{%- else -%}.Main{%- endif -%}
+  {%- endif -%}
+{%- endif -%}

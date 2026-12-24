@@ -17,10 +17,14 @@
             {%- assign is_awarded = true -%}
         {%- endif -%}
     
+        <li {% include publication_item_attrs.html paper=item index=forloop.index offset=include.offset lang=current_lang %}
+            data-venue="__preprint__" data-filter-venue="__preprint__"
+            data-venue-filterable="true" data-venue-high-priority="false"
+            data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">
         {%- if item.basic_url -%}
-            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-first-author="{%- include publication_first_author.html paper=item -%}" data-year="{{ year }}" data-venue="__preprint__" data-filter-venue="__preprint__" data-venue-filterable="true" data-venue-high-priority="false" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}"><a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
+            <a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
         {%- else -%}
-            <li value="{{ forloop.index | plus: include.offset }}" class="publication-item" data-first-author="{%- include publication_first_author.html paper=item -%}" data-year="{{ year }}" data-venue="__preprint__" data-filter-venue="__preprint__" data-venue-filterable="true" data-venue-high-priority="false" data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}"><strong>{{ title }}</strong><br>
+            <strong>{{ title }}</strong><br>
         {%- endif -%}
         {%- for author in authors -%}
             {%- if know_authors[author.name] -%}

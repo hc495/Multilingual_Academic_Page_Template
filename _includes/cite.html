@@ -1,0 +1,65 @@
+{%- comment -%}
+  Resolve against the sections shown in this language, including papers without IDs
+  in the numbering. A group preserves the order in research.yml.
+{%- endcomment -%}
+{%- assign cite_lang = include.lang | default: 'en' -%}
+{%- assign cite_home = '' -%}
+{%- unless page.url == '/' -%}
+  {%- assign cite_home = '/' | relative_url -%}
+{%- endunless -%}
+{%- if include.group -%}
+  {%- assign cite_ids = site.data.publications.research[include.group] -%}
+{%- else -%}
+  {%- assign cite_ids = include.ids | split: ',' -%}
+{%- endif -%}
+{%- for cite_raw_id in cite_ids -%}
+  {%- unless forloop.first %} | {% endunless -%}
+  {%- assign cite_id = cite_raw_id | strip -%}
+  {%- assign cite_count = 0 -%}
+  {%- assign cite_offset = 0 -%}
+  {%- for cite_section in site.publication_list -%}
+    {%- unless cite_section.title[cite_lang] -%}{%- continue -%}{%- endunless -%}
+    {%- assign cite_rows = site.data.publications[cite_section.file] -%}
+    {%- for cite_row in cite_rows -%}
+      {%- if cite_id != empty and cite_row.id == cite_id -%}
+        {%- assign cite_count = cite_count | plus: 1 -%}
+        {%- assign cite_paper = cite_row -%}
+        {%- assign cite_number = cite_offset | plus: forloop.index -%}
+        {%- assign cite_style = cite_section.style -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign cite_offset = cite_rows | size | plus: cite_offset -%}
+  {%- endfor -%}
+  {%- if cite_count != 1 -%}
+    <mark>[{% if cite_count == 0 %}Unknown{% else %}Duplicate{% endif %} paper ID: {{ cite_id | escape }}]</mark>
+    {%- continue -%}
+  {%- endif -%}
+  {%- assign cite_title = cite_paper.title -%}
+  {%- if cite_title.en -%}
+    {%- assign cite_title = cite_title[cite_lang] | default: cite_title.en -%}
+  {%- elsif cite_lang == 'jp' -%}
+    {%- assign cite_title = cite_paper.title_jp | default: cite_title -%}
+  {%- endif -%}
+  {%- assign cite_url = cite_paper.basic_url | default: cite_paper.urls.first.url -%}
+  {%- capture cite_label -%}
+    {%- if cite_style == 'preprint' -%}
+      {%- if cite_url contains 'arxiv.org/' -%}arXiv{%- else -%}Preprint{%- endif -%}
+    {%- else -%}
+      {%- capture cite_short -%}{%- include publication_short.html paper=cite_paper -%}{%- endcapture -%}
+      {%- if cite_short != empty -%}{{ cite_short }} {{ cite_paper.year }}{%- endif -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  <span class="paper-cite" title="{{ cite_title | escape }}">
+    <a class="paper-cite-number" href="{{ cite_home }}#paper-{{ cite_lang | escape }}-{{ cite_id | escape }}" aria-label="[{{ cite_number }}] {{ cite_title | escape }}">[{{ cite_number }}]</a>
+    {%- if cite_label != empty -%}
+      &nbsp;
+      {%- if cite_url -%}
+        <a href="{{ cite_url | escape }}" target="_blank" rel="noopener">{{ cite_label | escape }}</a>
+      {%- else -%}
+        {{- cite_label | escape -}}
+      {%- endif -%}
+    {%- endif -%}
+  </span>
+{%- else -%}
+  <mark>[Unknown or empty citation group: {{ include.group | escape }}]</mark>
+{%- endfor -%}

@@ -522,6 +522,18 @@ details[open] > summary::before {
   opacity: 0.7;
 }
 
+.paper-cite {
+  white-space: nowrap;
+}
+
+.paper-cite-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.publication-item[id] {
+  scroll-margin-top: calc({{ site.navbar.height | default: '50px' }} + 1em);
+}
+
 .publication-filters {
   --publication-filter-background: {{ site.publication_filter.button_style.background_color | default: 'rgba(255, 255, 255, 0.7)' }};
   --publication-filter-color: {{ site.publication_filter.button_style.text_color | default: site.font_colors.link_normal }};

@@ -220,18 +220,17 @@
     applyFilters();
   }
 
+  function matchesGroup(item, type) {
+    const values = selected[type];
+    if (!values.size) return true;
+    for (const value of values) {
+      if (itemBelongsToOption(item, type, value)) return true;
+    }
+    return false;
+  }
+
   function itemMatches(item) {
-    const yearMatches = selected.year.size === 0 || selected.year.has(item.dataset.year);
-    const awardedMatches = selected.venue.has(AWARDED_VALUE) && item.dataset.awarded === "true";
-    const venueMatches = selected.venue.size === 0 || awardedMatches || (
-      item.dataset.venueFilterable !== "false" &&
-      selected.venue.has(item.dataset.filterVenue)
-    );
-    const tagMatches = selected.tag.size === 0 ||
-      getItemTags(item).some(tag => selected.tag.has(tag));
-    const firstAuthorMatches = selected.firstAuthor.size === 0 ||
-      selected.firstAuthor.has(item.dataset.firstAuthor);
-    return yearMatches && venueMatches && tagMatches && firstAuthorMatches;
+    return Object.keys(selected).every(type => matchesGroup(item, type));
   }
 
   function itemBelongsToOption(item, type, value) {
@@ -354,10 +353,47 @@
     getPanels().forEach(panel => applyToPanel(panel, filtersActive));
   }
 
+  function revealPaper(hash) {
+    if (!hash.startsWith("#paper-")) return;
+    let item = document.getElementById(hash.slice(1));
+    if (!item || !item.matches(".publication-item")) return;
+
+    // Shared links can come from another language.
+    const lang = document.querySelector(".lang-link.active")?.dataset.lang;
+    const sourceLang = item.closest("[data-publication-list]").dataset.lang;
+    if (lang && lang !== sourceLang) {
+      const id = item.id.slice(`paper-${sourceLang}-`.length);
+      item = document.getElementById(`paper-${lang}-${id}`);
+      if (!item) return;
+    }
+
+    if (item.hidden) {
+      for (const type of Object.keys(selected)) {
+        if (!matchesGroup(item, type)) selected[type].clear();
+      }
+      applyFilters();
+    }
+    const section = item.closest("details");
+    if (section) section.open = true;
+    item.focus({ preventScroll: true });
+    item.scrollIntoView({ block: "center" });
+    item.animate([{ backgroundColor: "rgba(92, 162, 255, 0.36)" }, {}], 1800);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const panels = getPanels();
-    if (!panels.length) return;
     panels.forEach(buildPanel);
     applyFilters();
+    revealPaper(location.hash);
+    window.addEventListener("hashchange", () => revealPaper(location.hash));
+    // Repeating the same citation does not trigger hashchange.
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a.paper-cite-number");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.hash === location.hash && link.pathname === location.pathname) {
+        event.preventDefault();
+        revealPaper(link.hash);
+      }
+    });
   });
 })();

@@ -1,0 +1,3 @@
+value="{{ include.index | plus: include.offset }}" class="publication-item"
+{% if include.paper.id and include.paper.id != empty %}id="paper-{{ include.lang | escape }}-{{ include.paper.id | escape }}" tabindex="-1"{% endif %}
+data-first-author="{%- include publication_first_author.html paper=include.paper -%}" data-year="{{ include.paper.year }}"

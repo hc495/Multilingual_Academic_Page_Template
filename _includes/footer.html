@@ -210,7 +210,7 @@
 })();
 </script>
 
-{%- if site.publication_filter.enabled -%}
+{%- if site.publication_filter.enabled or site.publication_list -%}
 <script src="{{ '/assets/publication-filter.js' | relative_url }}"></script>
 {%- endif -%}
 

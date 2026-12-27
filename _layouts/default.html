@@ -80,7 +80,7 @@
       <span class="left">
         {{ site.footnotes }}<br>
         Updated on {{ site.time }}, powered by Github Pages and Jekyll, <a href="https://www.hakaze-c.com/Multilingual_Academic_Page_Template/" target="_blank" style="margin: 0 auto;">template</a> designed and programmed by <a href="https://www.hakaze-c.com/" target="_blank" style="margin: 0 auto;">Hakaze Cho</a>.
-        <span id="busuanzi_container_site_pv"><br><span id="busuanzi_value_site_pv"></span> Viewed.</span>
+        {% if site.site_counter.host %}{% include site_counter.html %}{% endif %}
       </span>
     </div>
       {% include footer.html %}

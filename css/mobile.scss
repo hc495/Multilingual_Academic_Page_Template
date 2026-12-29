@@ -1,6 +1,17 @@
 ---
 ---
 
+@media (max-width: 540px) {
+    .biography.lang.active {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .biography-photo {
+        width: 120px;
+        margin: 12px auto 0;
+    }
+}
+
 @media (max-width: 800px) {
     {% if site.wide_list_card and site.wide_list_card.enabled != false %}
     .wide_list > ol > li,

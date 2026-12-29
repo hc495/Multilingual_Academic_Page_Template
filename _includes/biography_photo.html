@@ -1,0 +1,8 @@
+{% assign photo = site.biography_photo %}
+{% assign caption = photo.caption | default: '' | strip %}
+<figure class="biography-photo">
+  <img src="{{ photo.path | relative_url | escape }}" alt="">
+  {% if caption != '' %}
+    <figcaption>{{ caption | escape }}</figcaption>
+  {% endif %}
+</figure>

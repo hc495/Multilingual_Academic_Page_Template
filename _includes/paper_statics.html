@@ -34,6 +34,6 @@
 {%- else -%}
     {%- assign lang = include.lang -%}
 
-{{ site.publication_statics.translations[lang].total_publications}} <span data-publication-total-count data-lang="{{ lang }}" data-total="{{ count }}">{{ count }}</span>, {{ site.publication_statics.translations[lang].cif }} {{ suminfl }}, {{ site.publication_statics.translations[lang].pages }} {{ sumpages }}.
+{% unless include.hide_count %}{{ site.publication_statics.translations[lang].total_publications }} <span data-publication-total-count data-lang="{{ lang }}" data-total="{{ count }}">{{ count }}</span>, {% endunless %}{{ site.publication_statics.translations[lang].cif }} {{ suminfl }}, {{ site.publication_statics.translations[lang].pages }} {{ sumpages }}.
 {:.lang .lang-{{ lang }}}
 {%- endif -%}

@@ -28,6 +28,7 @@
 // Reserve space for the fixed toggle; allow links to scroll within the bar.
 .top-lang-bar {
   min-width: 0;
+  padding-block: 0;
   padding-right: max(var(--writing-gutter), 60px);
   gap: 12px;
 }
@@ -35,6 +36,10 @@
   display: flex;
   align-items: center;
   min-width: 0;
+  // Leave room for the hover shadow inside the horizontal scroll area.
+  align-self: stretch;
+  padding-inline: 9px;
+  margin-inline: -9px;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
@@ -77,7 +82,7 @@ html[data-theme="dark"] {
     &:hover {
       color: var(--night-link-active);
       background-color: var(--night-panel) !important;
-      box-shadow: none !important;
+      box-shadow: 0 2px 8px var(--night-link-hover-shadow, var(--night-link)) !important;
     }
     &:active { color: var(--night-link-active); }
   }
@@ -102,7 +107,6 @@ html[data-theme="dark"] {
   }
   .collapse-clicker:hover, .collapse-clicker:active {
     background: var(--night-panel);
-    box-shadow: none;
   }
   .venue { border-color: var(--night-accent); background: transparent; }
   span.award { color: var(--night-award-text); background: var(--night-award-background); }

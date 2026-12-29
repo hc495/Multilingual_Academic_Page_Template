@@ -5,17 +5,6 @@
 <script>
 (function () {
   const KEY = "site_lang";
-  const moreLinks = document.getElementById("more-profile-links");
-  const moreButton = document.querySelector('[aria-controls="more-profile-links"]');
-
-  function setMoreLinksOpen(open) {
-    moreLinks.hidden = !open;
-    moreButton.setAttribute("aria-expanded", String(open));
-  }
-
-  if (moreButton && moreLinks) {
-    moreButton.addEventListener("click", () => setMoreLinksOpen(moreLinks.hidden));
-  }
 
   function normalizeLang(lang) {
     if (!lang) return null;
@@ -48,7 +37,6 @@
     }
 
     if (window.updateTocForLang) window.updateTocForLang(lang);
-    if (moreButton && moreLinks) setMoreLinksOpen(false);
     
     // 隐藏所有带有 collapse 类的元素
     document.querySelectorAll('.collapse').forEach(el => el.style.display = 'none');

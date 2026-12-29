@@ -44,7 +44,7 @@
           {%- assign displayurl = author.url -%}
         {%- endif -%}
         {%- unless forloop.first -%},&nbsp;{%- endunless -%}
-        {%- if site.name_to_bold contains displayname -%}<strong>{%- endif -%}
+        {%- if site.name_to_bold contains displayname -%}<strong class="publication-author-highlight">{%- endif -%}
         {%- if displayurl -%}<a href="{{ displayurl }}" target="_blank">{{ displayname }}</a>{%- else -%}{{ displayname }}{%- endif -%}
         {%- if site.name_to_bold contains displayname -%}</strong>{%- endif -%}
       {%- endfor -%}

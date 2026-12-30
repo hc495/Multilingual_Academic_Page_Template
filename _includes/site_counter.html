@@ -11,13 +11,13 @@
   const total = document.getElementById("site-views-total");
   const raw = document.getElementById("vercount_value_site_pv");
 
-  // Show a lower bound while loading, including when the script is blocked.
+  {% comment %} Show a lower bound while loading, including when the script is blocked. {% endcomment %}
   if (offset > 0) {
     total.textContent = offset.toLocaleString("en-US") + "+";
     counter.hidden = false;
   }
 
-  // Vercount can provide a live or cached value. Never add to the displayed total.
+  {% comment %} Vercount can provide a live or cached value. Never add to the displayed total. {% endcomment %}
   new MutationObserver(() => {
     const views = Number(raw.textContent);
     if (!Number.isSafeInteger(views) || views <= 0) return;

@@ -38,7 +38,7 @@
 
     if (window.updateTocForLang) window.updateTocForLang(lang);
     
-    // 隐藏所有带有 collapse 类的元素
+    {% comment %} 隐藏所有带有 collapse 类的元素 {% endcomment %}
     document.querySelectorAll('.collapse').forEach(el => el.style.display = 'none');
   }
 
@@ -47,13 +47,13 @@
     const saved = normalizeLang(localStorage.getItem(KEY));
     const auto = "en";
 
-    // 优先级：URL > saved > auto
+    {% comment %} 优先级：URL > saved > auto {% endcomment %}
     applyLang(saved || auto, available);
 
     document.querySelectorAll(".lang-link").forEach(a => {
       a.addEventListener("click", e => {
         e.preventDefault();
-        // Replacing translated content can make the browser move its scroll anchor.
+        {% comment %} Replacing translated content can make the browser move its scroll anchor. {% endcomment %}
         const x = window.scrollX;
         const y = window.scrollY;
         const root = document.documentElement;
@@ -74,7 +74,7 @@
   document.addEventListener("DOMContentLoaded", function () {
 
     function updateActiveSection() {
-      // 每次都读取当前语言刚生成的 TOC
+      {% comment %} 每次都读取当前语言刚生成的 TOC {% endcomment %}
       const tocLinks = Array.from(
         document.querySelectorAll('#toc a[href^="#"]')
       );
@@ -127,7 +127,7 @@
       updateActiveSection
     );
 
-    // 暴露给语言切换 / TOC 重建使用
+    {% comment %} 暴露给语言切换 / TOC 重建使用 {% endcomment %}
     window.updateScrollSpy = updateActiveSection;
   });
 </script>
@@ -203,10 +203,12 @@
     }
   };
 
-  // document.addEventListener("DOMContentLoaded", () => {
-  //   const lang = "en";
-  //   buildToc(lang);
-  // });
+  {% comment %}
+  document.addEventListener("DOMContentLoaded", () => {
+    const lang = "en";
+    buildToc(lang);
+  });
+  {% endcomment %}
 })();
 </script>
 

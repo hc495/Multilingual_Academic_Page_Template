@@ -1,6 +1,6 @@
 <head>
 
-<!-- Google Analytics -->
+{% comment %} Google Analytics {% endcomment %}
 {% if site.google_analytics %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
@@ -14,7 +14,7 @@
 
 <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
 
-<!-- Math -->
+{% comment %} Math {% endcomment %}
 <link
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css"
@@ -29,7 +29,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if site.night_mode.enabled %}
-<!-- Apply the saved theme before styles load to avoid a light flash. -->
+{% comment %} Apply the saved theme before styles load to avoid a light flash. {% endcomment %}
 <script src="{{ '/assets/theme.js' | relative_url }}" data-default-theme="{{ site.night_mode.default | default: 'system' }}"></script>
 {% endif %}
 <link rel="stylesheet" href="{{ "/css/basic_style.css" | relative_url }}">

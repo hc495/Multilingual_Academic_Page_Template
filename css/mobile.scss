@@ -82,6 +82,7 @@
         width: auto;
         margin-inline: 5px;
         font-size: {{ site.notice.mobile_fontsize }};
+        line-height: 1.4;
     }
     {% endif %}
     .tail-bar {

@@ -126,6 +126,15 @@
 
     > :first-child { margin-top: 0; }
     > :last-child { margin-bottom: 0; }
+    > ul {
+        padding-inline-start: 1.4em;
+
+        > li {
+            margin-bottom: 0;
+
+            + li { margin-top: 0.4em; }
+        }
+    }
     img { max-width: 100%; }
 }
 {% endif %}

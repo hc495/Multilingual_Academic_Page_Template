@@ -107,6 +107,29 @@
     margin: 0 12px;
 }
 
+{% if site.notice.enabled %}
+.notice-bar {
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--writing-gutter));
+    margin: 0 auto {{ site.notice.spacing }};
+    padding: {{ site.notice.padding }};
+    border: {{ site.notice.border }};
+    border-radius: {{ site.notice.border_radius }};
+    background-color: {{ site.notice.background_color }};
+    color: {{ site.notice.text_color }};
+    font-family: {{ site.notice.fonts }};
+    font-size: {{ site.notice.fontsize }};
+    text-align: {{ site.notice.text_align }};
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+    img { max-width: 100%; }
+}
+{% endif %}
+
 .tail-bar {
     display: flex;
     justify-content: space-between;

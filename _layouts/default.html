@@ -30,6 +30,10 @@
       <div></div><br>
     {%- endif -%}
     
+    {%- if site.notice.enabled -%}
+      <script defer src="{{ '/assets/notice.js' | relative_url }}"></script>
+    {%- endif -%}
+
     {%- if site.banner.enable -%}
       {%- unless page.disable_banner -%}
         <div class="banner">

@@ -17,6 +17,11 @@ langs:
 
 Features: Multi-language switching, Data-driven publication list.
 
+To show a notice below the navigation bar, write Markdown in `data/notice/en.md`,
+`jp.md`, or `cn.md` (for `zh`). Keep the files in place and leave a translation
+empty to hide it. Adjust the style or disable all notices under `notice` in
+`_config.yml`.
+
 ## How to Start?
 
 1. **Folk [this repo](https://github.com/hc495/Multilingual_Academic_Page_Template){:target="_blank"}, and rename to `your_name.github.io`**

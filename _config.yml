@@ -73,6 +73,20 @@ navbar:
       label: "Author's Page"
       external_link: True
 
+## Markdown in data/notice/ follows the language switch (zh uses cn.md).
+notice:
+  enabled: true
+  background_color: "rgba(255, 255, 255, 0.9)"
+  text_color: "#172a46"
+  border: "2pt solid #ffffff"
+  border_radius: 6pt
+  padding: "8px 2.2%"
+  spacing: 10pt # Gap below the notice.
+  fonts: "var(--language-font)"
+  fontsize: 14px
+  mobile_fontsize: 13px
+  text_align: left
+
 footnotes: | 
   Under the CC BY-NC 4.0 License. Your footnotes here.
 
@@ -293,6 +307,7 @@ data_dir: data
 
 # README.md is the template homepage. Exclude only local development files.
 exclude:
+  - data/notice
   - vendor
   - scripts
   - Gemfile

@@ -161,7 +161,65 @@
     if (!toggle || !controls) return;
     controls.hidden = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.textContent = expanded ? toggle.dataset.hideLabel : toggle.dataset.showLabel;
+    toggle.setAttribute("aria-label", expanded ? toggle.dataset.hideLabel : toggle.dataset.showLabel);
+  }
+
+  function positionFilters(keepVisible = false) {
+    const panel = document.querySelector("[data-publication-filters].active");
+    if (!panel) return;
+    const heading = panel.previousElementSibling;
+    const list = getListForPanel(panel);
+    if (!heading || !list) return;
+
+    // The fixed navigation covers the first part of the viewport.
+    const nav = document.querySelector(".top-lang-bar");
+    const top = Math.max(0, nav?.getBoundingClientRect().bottom || 0);
+    const bottom = window.innerHeight;
+    const rule = heading.getBoundingClientRect();
+    const title = heading.querySelector("h2") || heading;
+    const end = list.getBoundingClientRect().bottom;
+    const entering = top < title.getBoundingClientRect().top && rule.bottom < bottom && bottom <= end;
+    const pinned = rule.bottom <= top && top < end;
+
+    if (!entering && !pinned && keepVisible) {
+      // A selection can shorten the list enough to move both edges outside it.
+      // Return to the start of the results so the user can refine or clear it.
+      window.scrollBy({ top: Math.ceil(rule.bottom - top), behavior: "instant" });
+      positionFilters();
+      return;
+    }
+    panel.hidden = !entering && !pinned;
+    if (panel.hidden) return;
+
+    // Keep both positions aligned with the Publications rule inside the writing area.
+    const right = Math.max(12, document.documentElement.clientWidth - rule.right);
+    panel.style.setProperty("--filters-right", `${right}px`);
+    panel.style.setProperty("--filters-width", `${rule.width}px`);
+    panel.style.setProperty("--filters-top", `${(pinned ? top : rule.bottom) + 8}px`);
+  }
+
+  function watchFilterPosition(panels) {
+    let pending = false;
+    function schedule() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        positionFilters();
+      });
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Language switches, folding sections and late-loading images can all move the list.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    panels.forEach(panel => {
+      const heading = panel.previousElementSibling;
+      const list = getListForPanel(panel);
+      if (heading) observer.observe(heading);
+      if (list) observer.observe(list);
+    });
+    positionFilters();
   }
 
   function buildPanel(panel) {
@@ -173,6 +231,11 @@
         const expanded = toggle.getAttribute("aria-expanded") !== "true";
         // Keep the panel state when switching the page language.
         getPanels().forEach(otherPanel => setPanelExpanded(otherPanel, expanded));
+      });
+      panel.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+        toggle.click();
+        toggle.focus({ preventScroll: true });
       });
     }
 
@@ -196,7 +259,7 @@
         selected.venue.clear();
         selected.tag.clear();
         selected.firstAuthor.clear();
-        applyFilters();
+        applyFilters(true);
       });
     }
   }
@@ -217,7 +280,7 @@
       values.add(value);
     }
 
-    applyFilters();
+    applyFilters(true);
   }
 
   function matchesGroup(item, type) {
@@ -347,10 +410,89 @@
     }
   }
 
-  function applyFilters() {
+  function applyFilters(keepVisible = false) {
     const filtersActive = selected.year.size > 0 || selected.venue.size > 0 || selected.tag.size > 0 ||
       selected.firstAuthor.size > 0;
     getPanels().forEach(panel => applyToPanel(panel, filtersActive));
+    if (keepVisible) positionFilters(true);
+  }
+
+  function isPlainClick(event) {
+    return !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+  }
+
+  function positionPreview(preview, link) {
+    const anchor = link.getBoundingClientRect();
+    const row = preview.parentElement.getBoundingClientRect();
+    const bounds = link.closest(".markdown-body").getBoundingClientRect();
+    const nav = document.querySelector(".top-lang-bar");
+    const top = Math.max(0, nav?.getBoundingClientRect().bottom || 0);
+    const left = Math.max(10, bounds.left);
+    const right = Math.min(document.documentElement.clientWidth - 10, bounds.right);
+    const center = anchor.left + anchor.width / 2;
+    preview.style.maxWidth = `${right - left}px`;
+    const width = preview.offsetWidth;
+    preview.style.left = `${Math.max(left, Math.min(center - width / 2, right - width)) - row.left}px`;
+
+    // Choose a side using viewport space, then anchor to the row so scrolling is native.
+    const above = Math.min(anchor.top, window.innerHeight) - top;
+    const below = window.innerHeight - Math.max(anchor.bottom, top);
+    const upwards = above > below;
+    preview.style.top = upwards ? "auto" : `${anchor.bottom - row.top + 8}px`;
+    preview.style.bottom = upwards ? `${row.bottom - anchor.top + 8}px` : "auto";
+    preview.style.maxHeight = `${Math.max(above, below) - 20}px`;
+  }
+
+  function openPaperPreview(link, item, keyboard) {
+    const lang = item.closest("[data-publication-list]").dataset.lang;
+    const preview = document.createElement("div");
+    preview.className = `paper-preview publication-list wide_list lang-${lang}`;
+    preview.setAttribute("role", "dialog");
+    preview.setAttribute("aria-label", link.getAttribute("aria-label"));
+    preview.tabIndex = -1;
+
+    // Reuse the actual numbered entry, including its links and local collapse controls.
+    const list = item.parentElement.cloneNode(false);
+    const copy = item.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.removeAttribute("tabindex");
+    copy.hidden = false;
+    list.append(copy);
+    preview.append(list);
+    link.closest("li").append(preview);
+    link.setAttribute("aria-expanded", "true");
+    positionPreview(preview, link);
+    if (keyboard) preview.focus({ preventScroll: true });
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    let timer;
+    function close() {
+      clearTimeout(timer);
+      controller.abort();
+      preview.remove();
+      link.setAttribute("aria-expanded", "false");
+    }
+    for (const element of [link, preview]) {
+      element.addEventListener("pointerenter", () => clearTimeout(timer), { signal });
+      element.addEventListener("pointerleave", event => {
+        if (event.pointerType !== "mouse") return;
+        clearTimeout(timer);
+        timer = setTimeout(close, 3000);
+      }, { signal });
+    }
+    document.addEventListener("click", event => {
+      if (preview.contains(event.target)) return;
+      if (link.contains(event.target) && isPlainClick(event)) event.preventDefault();
+      close();
+    }, { capture: true, signal });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      close();
+      link.focus({ preventScroll: true });
+    }, { signal });
+    window.addEventListener("resize", () => positionPreview(preview, link), { signal });
+    window.addEventListener("hashchange", close, { signal });
   }
 
   function revealPaper(hash) {
@@ -385,12 +527,23 @@
     panels.forEach(buildPanel);
     applyFilters();
     revealPaper(location.hash);
+    if (panels.length) watchFilterPosition(panels);
     window.addEventListener("hashchange", () => revealPaper(location.hash));
-    // Repeating the same citation does not trigger hashchange.
+    document.querySelectorAll(".research-programme .paper-cite-number").forEach(link => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.setAttribute("aria-expanded", "false");
+      link.title = "";
+    });
     document.addEventListener("click", event => {
       const link = event.target.closest("a.paper-cite-number");
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (link.hash === location.hash && link.pathname === location.pathname) {
+      if (!link || !isPlainClick(event)) return;
+      if (link.pathname !== location.pathname) return;
+      const item = document.getElementById(link.hash.slice(1));
+      if (link.closest(".research-programme") && item?.matches(".publication-item")) {
+        event.preventDefault();
+        openPaperPreview(link, item, event.detail === 0);
+      } else if (link.hash === location.hash) {
+        // Repeating the same citation does not trigger hashchange.
         event.preventDefault();
         revealPaper(link.hash);
       }

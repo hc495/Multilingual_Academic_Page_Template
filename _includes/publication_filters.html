@@ -4,6 +4,7 @@
 <div
   class="publication-filters lang lang-{{ current_lang }}"
   data-publication-filters
+  hidden
   data-lang="{{ current_lang }}"
   data-initially-open="{{ site.publication_filter.initially_open }}"
   data-selection-mode="{{ site.publication_filter.selection_mode | default: 'multiple' }}"
@@ -29,7 +30,11 @@
     aria-controls="publication-filter-controls-{{ current_lang }}"
     aria-expanded="true"
     hidden
-  >{{ labels.hide_filters | default: 'Hide filters' }}</button>
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M3 4h18l-7 9v6l-4 2v-8Z"/>
+    </svg>
+  </button>
   <div class="publication-filter-controls" id="publication-filter-controls-{{ current_lang }}" data-filter-controls>
   {%- if site.publication_filter.show_year_filter != false -%}
   <div class="publication-filter-row">

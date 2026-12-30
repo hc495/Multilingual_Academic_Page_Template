@@ -8,21 +8,8 @@
   top: max(7px, calc(({{ site.navbar.height | default: '50px' }} - 36px) / 2));
   right: 10px;
   z-index: 1001;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid {{ site.font_colors.link_normal }};
-  border-radius: 50%;
-  background: {{ site.navbar.background_color }};
-  color: {{ site.font_colors.link_normal }};
-  cursor: pointer;
 }
 .theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { background: {{ site.font_colors.link_hover }}; }
-.theme-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .theme-icon-sun { display: none; }
 
 // Reserve space for the fixed toggle; allow links to scroll within the bar.
@@ -140,8 +127,6 @@ html[data-theme="dark"] {
   }
   .markdown-body img { background-color: transparent; }
   .banner-introduction a img { filter: invert(0.85); }
-  .theme-toggle { color: var(--night-accent); border-color: var(--night-accent); background: var(--night-surface); }
-  .theme-toggle:hover { background: var(--night-panel); }
   .theme-icon-moon { display: none; }
   .theme-icon-sun { display: block; }
   #loader { background: var(--night-surface); }

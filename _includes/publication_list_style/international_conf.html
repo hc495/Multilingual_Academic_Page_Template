@@ -62,11 +62,11 @@
             <strong>{{ title }}</strong><br>
         {%- endif -%}
         {%- include publication_authors.html authors=item.authors -%}
-        <br><span class="publication-info">
-          {%- if venue_short != empty -%}
+        <br>
+        {%- if venue_short != empty -%}
             <span class="venue"><strong>{{ venue_short }}</strong></span>
-          {%- endif %}
-          <em>{{ venue_name }}</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;
+        {%- endif %}
+        <em>{{ venue_name }}</em>.&nbsp;<span class="publication-info"><strong>{{ year }}</strong>.&nbsp;
           {%- if item.other -%}
             {{ item.other }}.
           {%- endif -%}

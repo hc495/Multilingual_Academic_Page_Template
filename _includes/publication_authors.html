@@ -8,8 +8,8 @@
   {%- if author.name == 'me' or site.name_to_bold contains displayname -%}
     <span class="publication-self">{{ displayname }}</span>
   {%- elsif profile.url -%}
-    <a href="{{ profile.url }}" target="_blank">{{ displayname }}</a>
+    <a class="publication-coauthor" href="{{ profile.url }}" target="_blank">{{ displayname }}</a>
   {%- else -%}
-    {{ displayname }}
+    <span class="publication-coauthor">{{ displayname }}</span>
   {%- endif -%}
 {%- endfor -%}

@@ -28,11 +28,19 @@
     data-show-label="{{ labels.show_filters | default: 'Show filters' | escape }}"
     data-hide-label="{{ labels.hide_filters | default: 'Hide filters' | escape }}"
     aria-controls="publication-filter-controls-{{ current_lang }}"
+    aria-describedby="publication-filter-summary-{{ current_lang }}{% if site.publication_filter.show_result_count != false %} publication-filter-count-{{ current_lang }}{% endif %}"
     aria-expanded="true"
     hidden
   >
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 4h18l-7 9v6l-4 2v-8Z"/>
+    </svg>
+    <span class="publication-filter-summary" id="publication-filter-summary-{{ current_lang }}" data-filter-summary>{{ labels.show_filters }}</span>
+    {%- if site.publication_filter.show_result_count != false -%}
+    <span class="publication-filter-count" id="publication-filter-count-{{ current_lang }}" data-filter-count></span>
+    {%- endif -%}
+    <svg class="publication-filter-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="m4 6 4 4 4-4"/>
     </svg>
   </button>
   <div class="publication-filter-controls" id="publication-filter-controls-{{ current_lang }}" data-filter-controls>

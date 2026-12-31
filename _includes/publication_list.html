@@ -2,6 +2,7 @@
 {%- assign publication_offset = 0 -%}
 
 <div class="publication-list" data-publication-list data-lang="{{ current_lang }}">
+{%- include publication_filters.html lang=current_lang -%}
 {%- for item in site.publication_list -%}
     {%- if item.use_fold -%}
         {%- assign papers = site.data.publications[item.file] -%}

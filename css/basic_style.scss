@@ -8,6 +8,7 @@
 }
 
 :root {
+  --navbar-height: {{ site.navbar.height | default: '50px' }};
   --language-font: {{ site.fonts.default }};
   --body-bold-font: {{ site.fonts.bold.default }};
   --writing-gutter: max(
@@ -39,7 +40,7 @@ html {
 {% if site.navbar.enable and site.navbar.wide_type %}
 // Reserve space once, regardless of which block is visible below the fixed bar.
 body {
-    padding-top: calc({{ site.navbar.height }} + 12px);
+    padding-top: calc(var(--navbar-height) + 12px);
 }
 {% endif %}
 
@@ -461,7 +462,7 @@ span.award {
   padding: 0px 4px;
   border-radius: 6px;
   border: 1px solid {{ site.font_colors.link_normal }};
-  background: {{ site.conference_badge.background_color }}; 
+  background: {{ site.conference_badge.background_color }};
   font-size: {{ site.font_scale }};
   font-weight: bold;
   white-space: nowrap;
@@ -555,7 +556,7 @@ details[open] > summary::before {
 }
 
 .publication-item[id] {
-  scroll-margin-top: calc({{ site.navbar.height | default: '50px' }} + 1em);
+  scroll-margin-top: calc(var(--navbar-height) + 1em);
 }
 
 .publication-filters {
@@ -593,7 +594,7 @@ details[open] > summary::before {
 }
 
 // Keep a scroll target even when every publication is filtered out.
-.publication-filters.active + .publication-list {
+.publication-list:has(> .publication-filters.active) {
   min-height: 3rem;
 }
 
@@ -701,6 +702,11 @@ details[open] > summary::before {
 .publication-filter-toggle {
   flex: none;
   pointer-events: auto;
+}
+
+.publication-filter-toggle span,
+.publication-filter-chevron {
+  display: none;
 }
 
 .publication-filter-toggle[aria-expanded="true"] svg {

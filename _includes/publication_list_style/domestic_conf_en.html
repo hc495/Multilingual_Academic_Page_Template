@@ -59,14 +59,15 @@
             <strong>{{ title }}</strong><br>
         {%- endif -%}
         {%- include publication_authors.html authors=item.authors -%}
-    <br>
-    {%- if venue_short -%}
-        <span class="venue"><strong>{{ venue_short }}</strong></span>
-    {%- endif %}
-    <em>{{ venue_name }}</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;
-    {%- if item.other -%}
-        {{ item.other }}.
-    {%- endif -%}<br>
+        <br><span class="publication-info">
+          {%- if venue_short -%}
+            <span class="venue"><strong>{{ venue_short }}</strong></span>
+          {%- endif %}
+          <em>{{ venue_name }}</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;
+          {%- if item.other -%}
+            {{ item.other }}.
+          {%- endif -%}
+        </span><br>
     {%- assign first_term = true -%}
     {%- if item.award -%}
     {%- for award in item.award -%}
@@ -85,7 +86,7 @@
                 {%- else -%}
                     &nbsp;|&nbsp;
                 {%- endif -%}
-                <a href="{{ url.url }}" target="_blank">{{ url.label }}</a>
+                <a class="publication-resource" href="{{ url.url }}" target="_blank">{{ url.label }}</a>
             {%- endfor -%}
         {%- endif -%}
         {%- if item.abstract -%}

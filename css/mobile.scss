@@ -2,6 +2,7 @@
 ---
 
 @media (max-width: 800px) {
+    :root { --navbar-height: 44px; }
     {% if site.wide_list_card and site.wide_list_card.enabled != false %}
     .wide_list > ol > li,
     .wide_list > ul > li,
@@ -62,20 +63,54 @@
     }
     .top-lang-bar {
         width: 100%;
-        height: {{ site.navbar.height }};
-        padding: 6px 2.2% 6px 2.2%;
+        padding: 0 10px;
+        gap: 4px;
         max-width: none !important;
         min-width: 0;
         border-radius: 0;
-        font-size: 9.5px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    .top-nav-links {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .top-language-links {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 2px;
     }
     .top-lang-bar a {
-        margin: 0 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        margin: 0;
+        padding: 0 7px;
     }
-    @media (max-width: 420px) {
-        .top-nav-links a {
-            margin: 0 3px;
-        }
+    .top-language-links .lang-link {
+        min-width: 32px;
+        padding: 0 5px;
+        border-radius: 6px;
+    }
+    .top-language-links .lang-link.active {
+        background: var(--night-panel, #edf5ff);
+    }
+    @media (max-width: 540px) {
+        .top-lang-bar { font-size: 12px; }
+        .top-nav-links a { padding: 0 5px; }
+        .lang-link .full-label { display: none; }
+        .lang-link .short-label { display: inline; }
+    }
+    @media (max-width: 400px) {
+        .top-lang-bar { padding-left: 5px; }
+        .top-nav-links a { padding: 0 3px; }
+        .top-nav-links .full-label { display: none; }
+        .top-nav-links .short-label { display: inline; }
+        .top-nav-links svg { display: none; }
+        .top-language-links .lang-link { min-width: 27px; padding-inline: 3px; }
     }
     {% if site.notice.enabled %}
     .notice-bar {
@@ -102,11 +137,70 @@
     div.img_margin {
         display: none !important;
     }
+    [data-publication-list], .publication-filters {
+        scroll-margin-top: var(--navbar-height);
+    }
     .publication-filters {
+        position: sticky;
+        top: var(--navbar-height);
+        right: auto;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        gap: 4px;
+        padding-block: 5px;
+        margin-bottom: 8px;
         font-size: 13px;
+        background: var(--night-surface, #fff);
+        pointer-events: auto;
+    }
+    .publication-filter-toggle {
+        width: 100%;
+        min-height: 40px;
+        gap: 8px;
+        padding-inline: 10px;
+        border: 1px solid var(--night-border, #dce7f1);
+        border-radius: 8px;
+        font: inherit;
+        background: var(--night-card, #f6f9fc);
+    }
+    .publication-filter-toggle span, .publication-filter-chevron {
+        display: block;
+    }
+    .publication-filter-toggle svg {
+        flex-shrink: 0;
+    }
+    .publication-filter-toggle[aria-expanded="true"] .publication-filter-chevron {
+        fill: none;
+        transform: rotate(180deg);
+    }
+    .publication-filter-summary {
+        flex: 1;
+        min-width: 0;
+        text-align: start;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .publication-filter-count {
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+        color: var(--night-muted, #515966);
     }
     .publication-filter-controls {
-        padding: 0.55em 0.65em;
+        max-height: 60vh;
+        max-height: 60dvh;
+        padding: 0.5em 0.75em;
+        overscroll-behavior: contain;
+        box-shadow: 0 2px 8px rgba(15, 35, 65, 0.08);
+    }
+    .publication-filter-chip, .publication-filter-clear {
+        min-height: 32px;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    .publication-filter-chip[aria-pressed="false"], .publication-filter-clear {
+        border-color: var(--night-border, #dce7f1);
     }
     .publication-filter-row {
         display: block;
@@ -119,8 +213,5 @@
         margin-bottom: 0.35em;
         padding-top: 0;
     }
-    .publication-filter-meta {
-        align-items: flex-end;
-        flex-direction: column;
-    }
+    .publication-filter-meta { justify-content: space-between; }
 }

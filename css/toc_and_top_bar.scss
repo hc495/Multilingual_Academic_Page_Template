@@ -74,7 +74,7 @@
     {% endif %}
     display: flex;
     justify-content: space-between;
-    height: {{ site.navbar.height }};
+    height: var(--navbar-height);
     align-items: center;
     gap: 24px;
     min-width: 600px;
@@ -106,6 +106,8 @@
 .top-lang-bar a {
     margin: 0 12px;
 }
+
+.top-lang-bar .short-label { display: none; }
 
 {% if site.notice.enabled %}
 .notice-bar {

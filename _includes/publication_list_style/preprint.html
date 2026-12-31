@@ -26,10 +26,12 @@
         {%- endif -%}
         {%- include publication_authors.html authors=item.authors -%}
         <br>
-            <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;{%- if item.other -%}{{ item.other }}.{%- endif -%}<br>
+        <span class="publication-info">
+          <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;{%- if item.other -%}{{ item.other }}.{%- endif -%}
+        </span><br>
         {%- if urls -%}
             {%- for url in urls -%}
-                <a href="{{ url.url }}" target="_blank">{{ url.label }}</a>&nbsp;{%- if forloop.last == false -%}|&nbsp;{%- endif -%}
+                <a class="publication-resource" href="{{ url.url }}" target="_blank">{{ url.label }}</a>&nbsp;{%- if forloop.last == false -%}|&nbsp;{%- endif -%}
             {%- endfor -%}
         {%- endif -%}
         {%- if item.abstract -%}

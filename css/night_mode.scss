@@ -5,7 +5,7 @@
 {% assign night_background = site.night_mode.background_color | default: '#10151d' %}
 .theme-toggle {
   position: fixed;
-  top: max(7px, calc(({{ site.navbar.height | default: '50px' }} - 36px) / 2));
+  top: calc((var(--navbar-height) - 36px) / 2);
   right: 10px;
   z-index: 1001;
 }
@@ -36,8 +36,8 @@
 .top-nav-links::-webkit-scrollbar { display: none; }
 .top-language-links { flex-shrink: 0; white-space: nowrap; }
 @media (max-width: 800px) {
-  .top-lang-bar { padding-right: 56px; gap: 4px; }
-  .top-language-links a { margin: 0 4px; }
+  .top-lang-bar { padding-right: 46px; gap: 4px; }
+  .theme-toggle { right: 6px; border: none; }
 }
 
 html[data-theme="light"] { color-scheme: light; }

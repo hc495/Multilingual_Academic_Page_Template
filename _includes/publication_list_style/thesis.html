@@ -36,12 +36,14 @@
       {%- endif -%}
       {%- include publication_authors.html authors=item.authors -%}
       <br>
-      {{ degree }}{% if note %} - {{ note }}{% endif %} @ {{ institution }}. <strong>{{ item.year }}</strong>.
+      <span class="publication-info">
+        {{ degree }}{% if note %} - {{ note }}{% endif %} @ {{ institution }}. <strong>{{ item.year }}</strong>.
+      </span>
       {%- if item.pages %} <span class="paper_details">[{{ item.pages }} Pages]</span>{%- endif -%}
       {%- if item.urls -%}<br>
         {%- for link in item.urls -%}
           {%- assign link_label = link.label[current_lang] | default: link.label.en -%}
-          <a href="{{ link.url }}" target="_blank">{{ link_label }}</a>{%- unless forloop.last %}&nbsp;|&nbsp;{%- endunless -%}
+          <a class="publication-resource" href="{{ link.url }}" target="_blank">{{ link_label }}</a>{%- unless forloop.last %}&nbsp;|&nbsp;{%- endunless -%}
         {%- endfor -%}
       {%- endif -%}
       {%- if item.urls -%}&nbsp;|&nbsp;{%- else -%}<br>{%- endif -%}

@@ -179,7 +179,7 @@ small {
 }
 {%- endfor -%}
 
-.markdown-body :where(strong, b, .award, .venue, .publication-filter-label) {
+.markdown-body :where(strong, b, .venue, .publication-filter-label) {
     font-family: var(--body-bold-font);
 }
 
@@ -441,13 +441,15 @@ ul {
     display: none;
 }
 
+.publication-self {
+    text-decoration: underline {{ site.conference_badge.award_color }};
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+    text-decoration-skip-ink: none;
+}
+
 span.award {
-    font-weight: bold;
-    padding: 0px 4px;
-    border-radius: 6px;
-    background: {{ site.conference_badge.award_color }}; 
-    font-size: {{ site.font_scale }};
-    white-space: nowrap;
+    color: {{ site.conference_badge.award_color }};
 }
 
 .venue {

@@ -1,13 +1,11 @@
 {%- assign papers = site.data.publications[include.file] -%}
 {%- assign venues = site.data.publications.venues -%}
-{%- assign know_authors = site.data.publications.authors -%}
 
 {%- if papers -%}
     <div class="wide_list">
     <ol class="domestic_conf">
     {%- for item in papers -%}
         {%- assign title = item.title_jp -%}
-        {%- assign authors = item.authors -%}
         {%- assign venue = item.venue -%}
         {%- assign pages = item.pages -%}
         {%- if venues[venue] -%}
@@ -60,31 +58,7 @@
         {%- else -%}
             <strong>{{ title }}</strong><br>
         {%- endif -%}
-        {%- for author in authors -%}
-            {%- if know_authors[author.name] -%}
-                {%- assign displayname = know_authors[author.name].name_jp -%}
-                {%- assign displayurl = know_authors[author.name].url -%}
-            {%- else -%}
-                {%- if author.name_jp -%}
-                    {%- assign displayname = author.name_jp -%}
-                {%- else -%}
-                    {%- assign displayname = author.name -%}
-                {%- endif -%}
-                {%- assign displayurl = author.url -%}
-            {%- endif -%}
-            {%- if forloop.first == false -%}
-                ,&nbsp;
-            {%- endif -%}
-            {%- if site.name_to_bold contains displayname -%}
-                <strong><a href="{{ displayurl }}" target="_blank">{{ displayname }}</a></strong>
-            {%- else -%}
-                {%- if displayurl -%}
-                    <a href="{{ displayurl }}" target="_blank">{{ displayname }}</a>
-                {%- else -%}
-                    {{ displayname }}
-                {%- endif -%}
-            {%- endif -%}
-        {%- endfor -%}
+        {%- include publication_authors.html authors=item.authors lang="jp" -%}
         <br>
         {%- if venue_short -%}
             <span class="venue"><strong>{{ venue_short }}</strong></span>

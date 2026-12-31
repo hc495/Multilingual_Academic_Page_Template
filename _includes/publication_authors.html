@@ -1,0 +1,15 @@
+{%- for author in include.authors -%}
+  {%- assign profile = site.data.publications.authors[author.name] | default: author -%}
+  {%- assign displayname = profile.name -%}
+  {%- if include.lang == 'jp' -%}
+    {%- assign displayname = profile.name_jp | default: profile.name -%}
+  {%- endif -%}
+  {%- unless forloop.first -%},&nbsp;{%- endunless -%}
+  {%- if author.name == 'me' or site.name_to_bold contains displayname -%}
+    <span class="publication-self">{{ displayname }}</span>
+  {%- elsif profile.url -%}
+    <a href="{{ profile.url }}" target="_blank">{{ displayname }}</a>
+  {%- else -%}
+    {{ displayname }}
+  {%- endif -%}
+{%- endfor -%}

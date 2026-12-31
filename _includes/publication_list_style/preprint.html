@@ -1,12 +1,10 @@
 {%- assign papers = site.data.publications[include.file] -%}
-{%- assign know_authors = site.data.publications.authors -%}
 
 {%- if papers -%}
     <div class="wide_list">
     <ol class="preprint">
     {%- for item in papers -%}
         {%- assign title = item.title -%}
-        {%- assign authors = item.authors -%}
         {%- assign venue = item.venue -%}
         {%- assign pages = item.pages -%}
         {%- assign year = item.year -%}
@@ -26,27 +24,7 @@
         {%- else -%}
             <strong>{{ title }}</strong><br>
         {%- endif -%}
-        {%- for author in authors -%}
-            {%- if know_authors[author.name] -%}
-                {%- assign displayname = know_authors[author.name].name -%}
-                {%- assign displayurl = know_authors[author.name].url -%}
-            {%- else -%}
-                {%- assign displayname = author.name -%}
-                {%- assign displayurl = author.url -%}
-            {%- endif -%}
-            {%- if forloop.first == false -%}
-                ,&nbsp;
-            {%- endif -%}
-            {%- if site.name_to_bold contains displayname -%}
-                <strong><a href="{{ displayurl }}" target="_blank">{{ displayname }}</a></strong>
-            {%- else -%}
-                {%- if displayurl -%}
-                    <a href="{{ displayurl }}" target="_blank">{{ displayname }}</a>
-                {%- else -%}
-                    {{ displayname }}
-                {%- endif -%}
-            {%- endif -%}
-        {%- endfor -%}
+        {%- include publication_authors.html authors=item.authors -%}
         <br>
             <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;{%- if item.other -%}{{ item.other }}.{%- endif -%}<br>
         {%- if urls -%}

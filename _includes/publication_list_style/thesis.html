@@ -1,6 +1,5 @@
 {%- assign papers = site.data.publications[include.file] -%}
 {%- assign current_lang = include.lang -%}
-{%- assign know_authors = site.data.publications.authors -%}
 {%- assign thesis_venue = site.data.publications.venues.thesis -%}
 {%- assign venue_filter_key = thesis_venue.filter_key | default: 'thesis' -%}
 {%- assign venue_filter_label = thesis_venue.filter_alias[current_lang] | default: thesis_venue.short | default: thesis_venue.name -%}
@@ -35,19 +34,7 @@
       {%- else -%}
         <strong>{{ title }}</strong><br>
       {%- endif -%}
-      {%- for author in item.authors -%}
-        {%- if know_authors[author.name] -%}
-          {%- assign displayname = know_authors[author.name].name -%}
-          {%- assign displayurl = know_authors[author.name].url -%}
-        {%- else -%}
-          {%- assign displayname = author.name -%}
-          {%- assign displayurl = author.url -%}
-        {%- endif -%}
-        {%- unless forloop.first -%},&nbsp;{%- endunless -%}
-        {%- if site.name_to_bold contains displayname -%}<strong>{%- endif -%}
-        {%- if displayurl -%}<a href="{{ displayurl }}" target="_blank">{{ displayname }}</a>{%- else -%}{{ displayname }}{%- endif -%}
-        {%- if site.name_to_bold contains displayname -%}</strong>{%- endif -%}
-      {%- endfor -%}
+      {%- include publication_authors.html authors=item.authors -%}
       <br>
       {{ degree }}{% if note %} - {{ note }}{% endif %} @ {{ institution }}. <strong>{{ item.year }}</strong>.
       {%- if item.pages %} <span class="paper_details">[{{ item.pages }} Pages]</span>{%- endif -%}

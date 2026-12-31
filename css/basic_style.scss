@@ -318,14 +318,28 @@ body, .markdown-body {
 .markdown-body h2 {
     font-family: {{ site.fonts.title }} !important;
     font-size: calc({{ site.font_scale }} * 1.40) !important;
-    padding: 20px 0 0 0;
+    padding: 0;
     border-bottom: 1px solid {{ site.font_colors.title_underline_color }};
-    margin-top: 0 !important;
 }
 
 .markdown-body h3 {
     font-family: {{ site.fonts.title }} !important;
     font-size: calc({{ site.font_scale }} * 1.25) !important;
+}
+
+// A standalone heading owns the gap. The Publications heading also contains metadata.
+.markdown-body > :is(h2, h3, .publication-heading) {
+    margin-top: 36px;
+    scroll-margin-top: calc(var(--navbar-height) + 12px);
+}
+
+.markdown-body > :is(p, ul, ol, h1, h2):has(+ :is(h2, h3, .publication-heading)) {
+    margin-bottom: 0;
+
+    > li:last-child,
+    > li:last-child > ul:last-child > li:last-child {
+        margin-bottom: 0;
+    }
 }
 
 .markdown-body h3,

@@ -63,11 +63,10 @@
         {%- if venue_short -%}
             <span class="venue"><strong>{{ venue_short }}</strong></span>
         {%- endif %}
-        <em>{{ venue_name }}</em>.&nbsp;<span class="publication-info"><strong>{{ year }}</strong>.&nbsp;
-          {%- if item.other -%}
-            {{ item.other }}.
-          {%- endif -%}
-        </span><br>
+        <em>{{ venue_name }}</em>.&nbsp;<span class="publication-info"><strong>{{ year }}</strong>.</span>
+        {%- if item.other -%}
+            &nbsp;<span class="publication-note">{{ item.other }}.</span>
+        {%- endif -%}<br>
     {%- assign first_term = true -%}
     {%- if item.award -%}
     {%- for award in item.award -%}

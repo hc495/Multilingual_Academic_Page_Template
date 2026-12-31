@@ -27,8 +27,11 @@
         {%- include publication_authors.html authors=item.authors -%}
         <br>
         <span class="publication-info">
-          <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.&nbsp;{%- if item.other -%}{{ item.other }}.{%- endif -%}
-        </span><br>
+          <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.
+        </span>
+        {%- if item.other -%}
+            &nbsp;<span class="publication-note">{{ item.other }}.</span>
+        {%- endif -%}<br>
         {%- if urls -%}
             {%- for url in urls -%}
                 <a class="publication-resource" href="{{ url.url }}" target="_blank">{{ url.label }}</a>&nbsp;{%- if forloop.last == false -%}|&nbsp;{%- endif -%}

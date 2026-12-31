@@ -137,70 +137,11 @@
     div.img_margin {
         display: none !important;
     }
-    [data-publication-list], .publication-filters {
-        scroll-margin-top: var(--navbar-height);
-    }
     .publication-filters {
-        position: sticky;
-        top: var(--navbar-height);
-        right: auto;
-        width: 100%;
-        max-width: none;
-        max-height: none;
-        gap: 4px;
-        padding-block: 5px;
-        margin-bottom: 8px;
         font-size: 13px;
-        background: var(--night-surface, #fff);
-        pointer-events: auto;
-    }
-    .publication-filter-toggle {
-        width: 100%;
-        min-height: 40px;
-        gap: 8px;
-        padding-inline: 10px;
-        border: 1px solid var(--night-border, #dce7f1);
-        border-radius: 8px;
-        font: inherit;
-        background: var(--night-card, #f6f9fc);
-    }
-    .publication-filter-toggle span, .publication-filter-chevron {
-        display: block;
-    }
-    .publication-filter-toggle svg {
-        flex-shrink: 0;
-    }
-    .publication-filter-toggle[aria-expanded="true"] .publication-filter-chevron {
-        fill: none;
-        transform: rotate(180deg);
-    }
-    .publication-filter-summary {
-        flex: 1;
-        min-width: 0;
-        text-align: start;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-    .publication-filter-count {
-        flex-shrink: 0;
-        font-variant-numeric: tabular-nums;
-        color: var(--night-muted, #515966);
     }
     .publication-filter-controls {
-        max-height: 60vh;
-        max-height: 60dvh;
-        padding: 0.5em 0.75em;
-        overscroll-behavior: contain;
-        box-shadow: 0 2px 8px rgba(15, 35, 65, 0.08);
-    }
-    .publication-filter-chip, .publication-filter-clear {
-        min-height: 32px;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-    }
-    .publication-filter-chip[aria-pressed="false"], .publication-filter-clear {
-        border-color: var(--night-border, #dce7f1);
+        padding: 0.55em 0.65em;
     }
     .publication-filter-row {
         display: block;
@@ -213,5 +154,8 @@
         margin-bottom: 0.35em;
         padding-top: 0;
     }
-    .publication-filter-meta { justify-content: space-between; }
+    .publication-filter-meta {
+        align-items: flex-end;
+        flex-direction: column;
+    }
 }

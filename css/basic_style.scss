@@ -594,7 +594,7 @@ details[open] > summary::before {
 }
 
 // Keep a scroll target even when every publication is filtered out.
-.publication-list:has(> .publication-filters.active) {
+.publication-filters.active + .publication-list {
   min-height: 3rem;
 }
 
@@ -702,11 +702,6 @@ details[open] > summary::before {
 .publication-filter-toggle {
   flex: none;
   pointer-events: auto;
-}
-
-.publication-filter-toggle span,
-.publication-filter-chevron {
-  display: none;
 }
 
 .publication-filter-toggle[aria-expanded="true"] svg {

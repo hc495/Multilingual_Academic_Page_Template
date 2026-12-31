@@ -3,7 +3,6 @@
 
   const AWARDED_VALUE = "__awarded__";
   const PREPRINT_VALUE = "__preprint__";
-  const mobile = window.matchMedia("(max-width: 800px)");
   const selected = {
     year: new Set(),
     venue: new Set(),
@@ -22,7 +21,9 @@
   }
 
   function getListForPanel(panel) {
-    return panel.closest("[data-publication-list]");
+    return Array.from(document.querySelectorAll("[data-publication-list]")).find(
+      list => list.dataset.lang === panel.dataset.lang
+    );
   }
 
   function getItemTags(item) {
@@ -141,7 +142,6 @@
     button.className = "publication-filter-chip";
     button.dataset.filterType = type;
     button.dataset.filterValue = value;
-    button.dataset.filterLabel = label;
     button.dataset.filterTotal = String(count);
     button.appendChild(document.createTextNode(label));
     if (isTrue(panel.dataset.showOptionCount, true)) {
@@ -162,24 +162,14 @@
     controls.hidden = !expanded;
     toggle.setAttribute("aria-expanded", String(expanded));
     toggle.setAttribute("aria-label", expanded ? toggle.dataset.hideLabel : toggle.dataset.showLabel);
-    panel.querySelector("[data-filter-summary]").textContent = expanded
-      ? toggle.dataset.hideLabel
-      : toggle.dataset.selection || toggle.dataset.showLabel;
   }
 
   function positionFilters(keepVisible = false) {
     const panel = document.querySelector("[data-publication-filters].active");
     if (!panel) return;
+    const heading = panel.previousElementSibling;
     const list = getListForPanel(panel);
-    const heading = list?.previousElementSibling;
     if (!heading || !list) return;
-
-    // The mobile toolbar stays in the list's flow and sticks below the navbar.
-    if (mobile.matches) {
-      panel.hidden = false;
-      if (keepVisible) list.scrollIntoView({ block: "start", behavior: "instant" });
-      return;
-    }
 
     // The fixed navigation covers the first part of the viewport.
     const nav = document.querySelector(".top-lang-bar");
@@ -224,8 +214,8 @@
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);
     panels.forEach(panel => {
+      const heading = panel.previousElementSibling;
       const list = getListForPanel(panel);
-      const heading = list?.previousElementSibling;
       if (heading) observer.observe(heading);
       if (list) observer.observe(list);
     });
@@ -235,15 +225,12 @@
   function buildPanel(panel) {
     const toggle = panel.querySelector("[data-filter-toggle]");
     if (toggle) {
-      setPanelExpanded(panel, !mobile.matches && isTrue(panel.dataset.initiallyOpen, false));
+      setPanelExpanded(panel, isTrue(panel.dataset.initiallyOpen, false));
       toggle.hidden = false;
       toggle.addEventListener("click", () => {
         const expanded = toggle.getAttribute("aria-expanded") !== "true";
         // Keep the panel state when switching the page language.
         getPanels().forEach(otherPanel => setPanelExpanded(otherPanel, expanded));
-        if (expanded && mobile.matches && panel.getBoundingClientRect().top > window.innerHeight / 4) {
-          panel.scrollIntoView({ block: "start", behavior: "instant" });
-        }
       });
       panel.addEventListener("keydown", event => {
         if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
@@ -381,13 +368,11 @@
   }
 
   function applyToPanel(panel, filtersActive) {
-    const labels = [];
     panel.querySelectorAll(".publication-filter-chip").forEach(button => {
       const type = button.dataset.filterType;
       const value = button.dataset.filterValue;
       const pressed = value ? selected[type].has(value) : selected[type].size === 0;
       button.setAttribute("aria-pressed", String(pressed));
-      if (value && pressed) labels.push(button.dataset.filterLabel);
     });
 
     const clearButton = panel.querySelector("[data-filter-clear]");
@@ -407,13 +392,6 @@
       showFractionalCounts: isTrue(panel.dataset.showFractionalCounts, true)
     };
     const visible = items.filter(item => !item.hidden).length;
-    const toggle = panel.querySelector("[data-filter-toggle]");
-    toggle.dataset.selection = labels.join(" · ");
-    if (toggle.getAttribute("aria-expanded") === "false") {
-      panel.querySelector("[data-filter-summary]").textContent = toggle.dataset.selection || toggle.dataset.showLabel;
-    }
-    const count = panel.querySelector("[data-filter-count]");
-    if (count) count.textContent = filtersActive ? `${visible} / ${items.length}` : String(items.length);
     updateOptionCounts(panel, items, filtersActive, settings.showFractionalCounts);
     updatePublicationCounts(
       panel,
@@ -549,13 +527,7 @@
     panels.forEach(buildPanel);
     applyFilters();
     revealPaper(location.hash);
-    if (panels.length) {
-      watchFilterPosition(panels);
-      mobile.addEventListener("change", () => {
-        panels.forEach(panel => setPanelExpanded(panel, !mobile.matches && isTrue(panel.dataset.initiallyOpen, false)));
-        positionFilters();
-      });
-    }
+    if (panels.length) watchFilterPosition(panels);
     window.addEventListener("hashchange", () => revealPaper(location.hash));
     document.querySelectorAll(".research-programme .paper-cite-number").forEach(link => {
       link.setAttribute("aria-haspopup", "dialog");

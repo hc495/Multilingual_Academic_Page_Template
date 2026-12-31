@@ -12,16 +12,16 @@
   position: fixed;
 
   {%- if site.toc.locationX == "left" -%}
-  right: calc(100vw - var(--writing-gutter) + 0.2vw);
+  right: calc(100% - var(--writing-gutter) + 0.2vw);
   {%- else -%}
-  left: calc(100vw - var(--writing-gutter) + 0.2vw);
+  left: calc(100% - var(--writing-gutter) + 0.2vw);
   {%- endif -%}
 
   bottom: {{ site.toc.locationY }};
   transform: translateY(50%);
   width: auto;
-  max-width: min(17.4vw, 240px);
-  max-width: 17.4%;
+  box-sizing: border-box;
+  max-width: min(17.4%, calc(var(--writing-gutter) - 0.4vw));
   overflow: auto;
   background-color: {{ site.toc.background_color }};
   border: {{ site.toc.border }};
@@ -37,6 +37,13 @@
 
 #toc a {
   position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-left: 1.2em;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 #toc a.active {
@@ -46,13 +53,15 @@
 #toc a::before {
   content: "✦";
   position: absolute;
-  left: -1em;
-  top: 50%;
+  left: 0;
+  top: 0;
+  width: 1em;
+  text-align: center;
 
   font-weight: normal;
 
   opacity: 0;
-  transform: translateY(-50%) scale(0.7);
+  transform: scale(0.7);
 
   transition:
     opacity 0.15s ease,
@@ -61,7 +70,7 @@
 
 #toc a.active::before {
   opacity: 1;
-  transform: translateY(-50%) scale(1);
+  transform: scale(1);
 }
 
 // Top language bar settings

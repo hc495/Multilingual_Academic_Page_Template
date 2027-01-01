@@ -52,18 +52,18 @@
             data-venue-label="{{ venue_filter_label | escape }}"
             data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}"
             data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">
-        {%- include publication_authors.html authors=item.authors -%}
-        <br>
         {%- if item.review -%}▲{%- endif -%}{%- if item.second -%}†{%- endif -%}
         {%- if item.basic_url -%}
             <a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
         {%- else -%}
             <strong>{{ title }}</strong><br>
         {%- endif -%}
+        {%- include publication_authors.html authors=item.authors -%}
+        <br>
         {%- if venue_short -%}
             <span class="venue"><strong>{{ venue_short }}</strong></span>
         {%- endif %}
-        <span class="publication-venue"><em>{{ venue_name }}</em>.&nbsp;<strong>{{ year }}</strong>.</span>
+        <span class="publication-venue">{{ venue_name }}.</span>&nbsp;<strong>{{ year }}</strong>.
         {%- if item.other -%}
             &nbsp;<span class="publication-note">{{ item.other }}.</span>
         {%- endif -%}<br>

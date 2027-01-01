@@ -107,7 +107,11 @@ html[data-theme="dark"] {
     --publication-filter-separator-color: var(--night-border);
     --publication-filter-separator-opacity: 1;
   }
-  .paper_details, figcaption, .publication-filter-results { color: var(--night-muted); opacity: 1; }
+  figcaption, .publication-filter-results { color: var(--night-muted); opacity: 1; }
+  .paper_details {
+    color: var(--night-muted);
+    color: color-mix(in srgb, var(--night-muted) 65%, var(--night-text));
+  }
   .end-mark {
     background:
       radial-gradient(circle, var(--night-muted) 2.5px, transparent 2.5px) center/16px 16px no-repeat,

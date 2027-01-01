@@ -19,16 +19,14 @@
             data-venue="__preprint__" data-filter-venue="__preprint__"
             data-venue-filterable="true" data-venue-high-priority="false"
             data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">
-        {%- include publication_authors.html authors=item.authors -%}
-        <br>
         {%- if item.basic_url -%}
             <a href="{{ basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
         {%- else -%}
             <strong>{{ title }}</strong><br>
         {%- endif -%}
-        <span class="publication-info">
-          <em>Pre-print</em>.&nbsp;<strong>{{ year }}</strong>.
-        </span>
+        {%- include publication_authors.html authors=item.authors -%}
+        <br>
+        <span class="publication-venue">Pre-print.</span>&nbsp;<strong>{{ year }}</strong>.
         {%- if item.other -%}
             &nbsp;<span class="publication-note">{{ item.other }}.</span>
         {%- endif -%}<br>

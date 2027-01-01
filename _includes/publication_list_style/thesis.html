@@ -29,13 +29,13 @@
         data-venue-label="{{ venue_filter_label | escape }}"
         data-venue-filterable="{{ venue_show_in_filter }}" data-venue-high-priority="{{ venue_high_priority }}"
         data-awarded="{{ is_awarded }}" data-tags="{{ item.tags | jsonify | escape }}">
+      {%- include publication_authors.html authors=item.authors -%}
+      <br>
       {%- if item.basic_url -%}
         <a href="{{ item.basic_url }}" target="_blank"><strong>{{ title }}</strong></a><br>
       {%- else -%}
         <strong>{{ title }}</strong><br>
       {%- endif -%}
-      {%- include publication_authors.html authors=item.authors -%}
-      <br>
       <span class="publication-info">
         {{ degree }}{% if note %} - {{ note }}{% endif %} @ {{ institution }}. <strong>{{ item.year }}</strong>.
       </span>

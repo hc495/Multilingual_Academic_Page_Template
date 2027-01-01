@@ -44,6 +44,11 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const available = getAvailableLangs();
+    if (!available.length) {
+      // Single-language pages have no language switch to trigger the TOC.
+      window.updateTocForLang();
+      return;
+    }
     const saved = normalizeLang(localStorage.getItem(KEY));
     const auto = "en";
 
@@ -166,7 +171,7 @@
 
     const toc = document.getElementById(TOC_ID);
     if (!toc) return;
-    toc.dataset.lang = lang;
+    toc.dataset.lang = lang || document.documentElement.lang.split("-")[0] || "en";
 
     const content = document.querySelector(CONTENT_SELECTOR);
     if (!content) return;
@@ -180,7 +185,8 @@
 
     const ul = document.createElement("ul");
     headings.forEach(h => {
-      const id = ensureHeadingId(h, lang);
+      // Keep Jekyll's existing anchors on pages without translated headings.
+      const id = !lang && h.id ? h.id : ensureHeadingId(h, toc.dataset.lang);
       const li = document.createElement("li");
       li.className = `lv-${h.tagName}`; 
 
@@ -203,12 +209,6 @@
     }
   };
 
-  {% comment %}
-  document.addEventListener("DOMContentLoaded", () => {
-    const lang = "en";
-    buildToc(lang);
-  });
-  {% endcomment %}
 })();
 </script>
 

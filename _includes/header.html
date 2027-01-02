@@ -15,14 +15,18 @@
 <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
 
 {% comment %} Math {% endcomment %}
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css"
-/>
-<script
-  src="https://cdn.jsdelivr.net/combine/npm/katex@0.12.0/dist/katex.min.js,npm/katex@0.13.18/dist/contrib/auto-render.min.js"
-  async="async"
-  onload='renderMathInElement(document.body, { delimiters: [{left: "$$", right: "$$", display: true}, { left: "$", right: "$", display: false }, {left: "\\(", right: "\\)", display: false}, {left: "\\[", right: "\\]", display: true}]})'
+{% assign katex_dist = "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist" %}
+<link rel="stylesheet" href="{{ katex_dist }}/katex.min.css">
+<script defer src="{{ katex_dist }}/katex.min.js"></script>
+<script defer src="{{ katex_dist }}/contrib/auto-render.min.js"
+  onload='renderMathInElement(document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "\\[", right: "\\]", display: true }
+    ]
+  })'
 ></script>
 
 <meta charset="UTF-8">
